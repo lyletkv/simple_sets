@@ -34,22 +34,34 @@
   </nav>
 
   <h1>Privacy Policy</h1>
-  <p class="subtitle">Simple Sets &mdash; Last updated: April 29, 2026</p>
+  <p class="subtitle">Simple Sets &mdash; Last updated: December 8, 2026</p>
 
-  <p>Simple Sets is designed with privacy in mind. It is an offline-first app — your songs and setlists never leave your device unless you explicitly choose to back them up to your own Google Drive account. The Developer does not operate any servers, does not collect personal information, and does not have access to your content.</p>
+  <p>Simple Sets is designed with privacy in mind. It is an offline-first app — your songs, lyrics, and setlists stay on your device unless you explicitly choose to back them up to your own Google Drive account. The Developer does not collect personal information and does not have access to your songs or lyrics. The only exception to on-device storage is the optional Band Sync feature, which shares a small amount of session information through Google Firebase while a session is active (see <a href="#band-sync">Band Sync</a> below).</p>
 
   <h2>Information We Collect</h2>
 
-  <h3>Data You Enter (Stored Locally Only)</h3>
+  <h3>Data You Enter (Stored Locally)</h3>
   <ul>
-    <li>Song titles, lyrics, keys, BPM, and other song metadata</li>
-    <li>Setlist names, song order, and event dates</li>
+    <li>Song titles, lyrics, keys, capo positions, BPM, tags, and other song metadata</li>
+    <li>Setlist names, song order, event dates, and set durations</li>
     <li>App settings and preferences (theme, display options, custom colors)</li>
   </ul>
-  <p>This data is stored entirely on your device using local storage. It is never transmitted to the Developer or any server.</p>
+  <p>This data is stored entirely on your device using local storage. It is never transmitted to the Developer. The only exception is the name of a setlist you perform with Band Sync, as described below.</p>
 
-  <h3>File Import (Stored Locally Only)</h3>
-  <p>You can import songs by selecting a file from your device or by sharing a file to the App from another app. When you do, the file's contents are read and stored locally on your device. The Developer does not receive or transmit this data.</p>
+  <h3>File Import (Stored Locally)</h3>
+  <p>You can import songs and setlists by selecting a file from your device, by opening or sharing a file to the App from another app, or by entering a web address (URL) to download a file from. When you do, the file's contents are read and stored locally on your device. The Developer does not receive or transmit this data.</p>
+  <p>When you import from a web address, the App downloads the file directly from that address. As with any web request, the website you download from can see your IP address. The Developer is not involved in this request and does not receive any information about it.</p>
+
+  <h3 id="band-sync">Band Sync (Optional)</h3>
+  <p>Band Sync lets a host share their current position in a setlist with other band members in real time. It is used only when you choose to host or join a session. Band Sync uses Google Firebase Realtime Database, operated by Google on the Developer's behalf. While a session is active, the following is sent to and stored on Google's servers:</p>
+  <ul>
+    <li>A randomly generated device identifier created by the App and stored on your device. It is not your name, email address, advertising identifier, or Google/Apple account, and it is not linked to your identity</li>
+    <li>The name of the setlist being performed</li>
+    <li>The host's current position in the setlist (song number, verse number, whether a break is showing, and any transposition)</li>
+    <li>Timestamps for when the session was created, when it expires, and when the position last changed</li>
+  </ul>
+  <p>Song titles, lyrics, chords, and all other song content are <strong>never</strong> uploaded — each participant must already have the setlist on their own device. Anyone who enters a session's 6-digit room code can view that session's data, so share your room code only with people you want to join.</p>
+  <p>The Developer can technically view active session data through the Firebase console, but does not access it except as needed to operate and maintain the service (for example, removing expired sessions). See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for how Google handles this data.</p>
 
   <h3>Google Account (Optional)</h3>
   <p>If you choose to sign in with Google to enable Drive backup, the App accesses:</p>
@@ -69,7 +81,7 @@
     <li>A device installation identifier (a randomly generated ID not linked to your personal identity, used to deduplicate crash reports)</li>
     <li>A stack trace describing where the crash occurred</li>
   </ul>
-  <p>Crash reports do not include your songs, lyrics, setlists, or any personally identifiable information. When crash reporting is disabled, no data is sent to Firebase. Crashlytics is operated by Google; see <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+  <p>Crash reports do not include your songs, lyrics, setlists, or any personally identifiable information. When crash reporting is disabled, no data is sent to Firebase Crashlytics. Crashlytics is operated by Google; see <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
   <h3>Font Loading (Google Fonts)</h3>
   <p>The App uses Google Fonts, which may download font files from Google's servers on first launch. This transmits your IP address to Google as part of a standard network request. Fonts are cached locally on your device after the initial download and no further requests are made. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for details.</p>
@@ -79,22 +91,24 @@
 
   <h2>Information We Do Not Collect</h2>
   <ul>
-    <li>We do not operate any servers or backend infrastructure</li>
+    <li>We do not operate our own servers. The only cloud services the App uses are the Google services described above</li>
     <li>We do not collect analytics, usage statistics, or behavioral data</li>
-    <li>We do not use advertising SDKs</li>
+    <li>We do not use advertising SDKs or advertising identifiers</li>
+    <li>We do not track you across other apps or websites</li>
     <li>We do not sell, rent, or share any data with third parties beyond the services described above</li>
   </ul>
 
   <h2>Data Storage and Security</h2>
-  <p>All your content is stored locally on your device and protected by your device's built-in security (e.g., Android's app sandbox). If you use Google Drive backup, your data is protected by your Google account credentials and Google's security infrastructure.</p>
+  <p>All your songs, lyrics, and setlists are stored locally on your device and protected by your device's built-in security (the Android or iOS app sandbox). If you use Google Drive backup, your data is protected by your Google account credentials and Google's security infrastructure. Band Sync and crash report data is sent to Google over encrypted (HTTPS) connections.</p>
 
   <h2>Data Retention</h2>
   <p>Your songs, setlists, and settings are stored locally on your device for as long as the App is installed, or until you delete them manually. Uninstalling the App removes all locally stored data.</p>
+  <p>Band Sync session data is deleted when the host ends the session. Sessions that are not ended normally (for example, if the App is closed unexpectedly) expire after 24 hours and are deleted periodically.</p>
   <p>If crash reporting is enabled, crash reports submitted to Firebase Crashlytics are retained by Google for 90 days per Google's standard retention policy. If you disable crash reporting, no crash data is collected or transmitted. Previously submitted crash reports cannot be retroactively deleted as the Developer does not have access to individual report identifiers.</p>
-  <p>Because all content is stored on your device, the Developer has no ability to retrieve, access, or delete your personal data on your behalf.</p>
+  <p>Because your songs and setlists are stored on your device, the Developer has no ability to retrieve, access, or delete that data on your behalf.</p>
 
   <h2>International Data Transfers</h2>
-  <p>By using the App's cloud features (Google Drive backup or Crashlytics), you acknowledge that your data may be processed and stored on servers located in the United States or other jurisdictions where privacy laws may differ from those in Ontario.</p>
+  <p>By using the App's cloud features (Google Drive backup, Band Sync, or Crashlytics), you acknowledge that your data may be processed and stored on servers located in the United States or other jurisdictions where privacy laws may differ from those in Ontario. Band Sync session data is stored in the United States.</p>
 
   <h2>Children's Privacy</h2>
   <p>The App is not directed at children under 13, or under the applicable age of digital consent in your jurisdiction. We do not knowingly collect personal information from such children. If you believe a child has provided personal information through the App, please contact us at the address below.</p>
@@ -103,7 +117,8 @@
   <p>You can delete all your data at any time from Settings &rarr; Backup &amp; Sync &rarr; Reset App Data. This permanently removes all songs, setlists, and settings from your device.</p>
   <p>If you have a Google Drive backup, you can delete it from Settings &rarr; Backup &amp; Sync (after signing in).</p>
   <p>You can export your data at any time using the backup export feature in Settings &rarr; Backup &amp; Sync.</p>
-  <p>Because your data is stored locally on your device, the Developer cannot access it and therefore cannot fulfill requests to retrieve or modify it on your behalf.</p>
+  <p>If you host a Band Sync session, ending the session deletes its data. Because Band Sync data is not linked to your identity, if you want a specific session removed, include its room code in your request.</p>
+  <p>Because your songs and setlists are stored locally on your device, the Developer cannot access them and therefore cannot fulfill requests to retrieve or modify them on your behalf.</p>
   <p>To submit a data deletion request: <a href="https://docs.google.com/forms/d/e/1FAIpQLSdR2t8w_Sd0bU6oVC4JnExEjTJDAfwpfrU86LAT2Y7u5glNqA/viewform?usp=header">Data Deletion Request Form</a></p>
 
   <h2>Changes to This Policy</h2>
